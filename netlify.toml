@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+
+# Next.js on Netlify (App Router, API routes). Omit publish: the adapter sets it.
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

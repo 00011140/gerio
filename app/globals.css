@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --font-playfair: 'Playfair Display', serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--font-inter);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+}
+
+/* Scroll-reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children: apply to parent, children get delayed */
+.stagger-children.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 80ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 160ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 240ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 320ms; }
+.stagger-children > *:nth-child(6) { transition-delay: 400ms; }
+
+/* Hero entrance: slightly different timing for impact */
+.hero-enter {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-enter.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Countdown number: tabular nums for stable layout */
+.countdown-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal,
+  .hero-enter,
+  .stagger-children > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-accent/40 focus:border-accent transition-colors;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 225 35% 22%;
+    --card: 0 0% 100%;
+    --card-foreground: 225 35% 22%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 35% 22%;
+    --primary: 225 35% 22%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 65% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 40 65% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 225 35% 22%;
+    --chart-1: 225 35% 22%;
+    --chart-2: 40 65% 50%;
+    --chart-3: 220 20% 55%;
+    --chart-4: 40 50% 40%;
+    --chart-5: 225 35% 35%;
+    --radius: 0.5rem;
+    --sidebar-background: 220 20% 97%;
+    --sidebar-foreground: 225 35% 22%;
+    --sidebar-primary: 225 35% 22%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 40 65% 50%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 15% 90%;
+    --sidebar-ring: 225 35% 22%;
+  }
+  .dark {
+    --background: 225 35% 10%;
+    --foreground: 0 0% 95%;
+    --card: 225 30% 15%;
+    --card-foreground: 0 0% 95%;
+    --popover: 225 30% 15%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 220 40% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 65% 50%;
+    --secondary-foreground: 225 35% 10%;
+    --muted: 225 25% 25%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 40 65% 50%;
+    --accent-foreground: 225 35% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 25% 25%;
+    --input: 225 25% 25%;
+    --ring: 40 65% 50%;
+    --chart-1: 220 40% 50%;
+    --chart-2: 40 65% 50%;
+    --chart-3: 220 30% 40%;
+    --chart-4: 40 50% 40%;
+    --chart-5: 220 35% 55%;
+    --sidebar-background: 225 35% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 40 65% 50%;
+    --sidebar-primary-foreground: 225 35% 10%;
+    --sidebar-accent: 225 25% 25%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 225 25% 25%;
+    --sidebar-ring: 40 65% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
