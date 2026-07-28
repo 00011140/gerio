@@ -20,7 +20,7 @@ export const NAV_LINKS: NavLink[] = [
   { href: '/regulations', labelKey: 'regulations' },
   // { href: '/news', labelKey: 'news' },
   { href: '/contact', labelKey: 'contact' },
-  { href: '/register', labelKey: 'register' },
+  // { href: '/register', labelKey: 'register' },
 ]
 
 export const ORGANIZATION_LINKS: NavLink[] = [

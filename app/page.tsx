@@ -80,11 +80,7 @@ export default function Home() {
               className={`flex flex-col sm:flex-row gap-4 hero-enter ${heroVisible ? 'visible' : ''}`}
               style={{ transitionDelay: '300ms' }}
             >
-              <Link href="/register">
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]">
-                  {t.home.cta.register}
-                </Button>
-              </Link>
+           
               <Link href="/about">
                 <Button size="lg" variant="outline" className="bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground/20 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]">
                   {t.home.cta.learnMore}
